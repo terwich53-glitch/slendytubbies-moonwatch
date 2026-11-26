@@ -1,6 +1,19 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "slendytubbies:item/dipsy_hat"
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WBW",
+    "B B"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "B": {
+      "item": "minecraft:black_wool"
+    }
+  },
+  "result": {
+    "id": "slendytubbies:dipsy_hat",
+    "count": 1
   }
 }

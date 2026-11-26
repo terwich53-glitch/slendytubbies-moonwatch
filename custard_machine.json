@@ -1,3 +1,20 @@
 {
-  "parent": "slendytubbies:block/custard_machine_0"
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "id": "slendytubbies:custard_machine",
+    "count": 1
+  }
 }

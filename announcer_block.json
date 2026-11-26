@@ -1,3 +1,20 @@
 {
-  "parent": "slendytubbies:block/announcer_block"
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "INI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    }
+  },
+  "result": {
+    "id": "slendytubbies:announcer_block",
+    "count": 1
+  }
 }
