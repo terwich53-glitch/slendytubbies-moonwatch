@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "slendytubbies:block/custard_machine_1"
+  }
+}
