@@ -1,0 +1,49 @@
+{
+  "_ayuda": "Voz y efectos por personaje. Piper: modelos gratis offline. ElevenLabs: pone tu voice_id (los ids estan en tu cuenta). Los efectos son filtros de ffmpeg.",
+  "piper": {
+    "tinky":     {"model": "es_MX-claudia-high"},
+    "dipsy":     {"model": "es_MX-ald-medium"},
+    "laalaa":    {"model": "es_AR-daniela-high"},
+    "po":        {"model": "es_AR-daniela-high"},
+    "white":     {"model": "es_ES-davefx-medium"},
+    "announcer": {"model": "es_ES-davefx-medium"},
+    "s_tinky":   {"model": "es_MX-claudia-high"},
+    "s_dipsy":   {"model": "es_MX-ald-medium"},
+    "s_laalaa":  {"model": "es_AR-daniela-high"},
+    "s_po":      {"model": "es_AR-daniela-high"}
+  },
+  "elevenlabs": {
+    "model_id": "eleven_multilingual_v2",
+    "tinky":     {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.40, "similarity": 0.80, "style": 0.35},
+    "dipsy":     {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.45, "similarity": 0.80, "style": 0.30},
+    "laalaa":    {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.30, "similarity": 0.80, "style": 0.60},
+    "po":        {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.30, "similarity": 0.80, "style": 0.60},
+    "white":     {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.65, "similarity": 0.85, "style": 0.10},
+    "announcer": {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.80, "similarity": 0.85, "style": 0.00},
+    "s_tinky":   {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.25, "similarity": 0.80, "style": 0.70},
+    "s_dipsy":   {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.25, "similarity": 0.80, "style": 0.70},
+    "s_laalaa":  {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.25, "similarity": 0.80, "style": 0.70},
+    "s_po":      {"voice_id": "PONE_AQUI_UN_VOICE_ID", "stability": 0.20, "similarity": 0.80, "style": 0.80}
+  },
+  "effects": {
+    "piper": {
+      "tinky":     "asetrate=44100*1.10,aresample=44100,atempo=0.93",
+      "dipsy":     "asetrate=44100*0.98,aresample=44100,atempo=1.02",
+      "laalaa":    "asetrate=44100*1.14,aresample=44100,atempo=1.02",
+      "po":        "asetrate=44100*1.30,aresample=44100,atempo=1.10",
+      "white":     "asetrate=44100*0.90,aresample=44100,atempo=1.05,aecho=0.8:0.7:20:0.25",
+      "announcer": "asetrate=44100*0.95,aresample=44100,atempo=1.04,tremolo=f=55:d=0.35,highpass=f=280,lowpass=f=3600,aecho=0.8:0.8:9:0.35",
+      "s_tinky":   "asetrate=44100*0.84,aresample=44100,atempo=1.0,acrusher=bits=9:mix=0.35,aecho=0.8:0.75:60|110:0.45|0.3,lowpass=f=5200",
+      "s_dipsy":   "asetrate=44100*0.72,aresample=44100,atempo=1.0,acrusher=bits=8:mix=0.45,aecho=0.8:0.75:70|130:0.5|0.3,lowpass=f=4200",
+      "s_laalaa":  "asetrate=44100*0.88,aresample=44100,atempo=0.9,acrusher=bits=9:mix=0.35,tremolo=f=6:d=0.4,aecho=0.8:0.75:80|150:0.5|0.35",
+      "s_po":      "asetrate=44100*0.78,aresample=44100,atempo=1.08,acrusher=bits=7:mix=0.5,aecho=0.85:0.8:40|90|160:0.6|0.4|0.3,lowpass=f=4800"
+    },
+    "elevenlabs": {
+      "announcer": "tremolo=f=55:d=0.30,highpass=f=280,lowpass=f=3600,aecho=0.8:0.8:9:0.3",
+      "s_tinky":   "asetrate=44100*0.92,aresample=44100,acrusher=bits=10:mix=0.25,aecho=0.8:0.75:60|110:0.4|0.25",
+      "s_dipsy":   "asetrate=44100*0.88,aresample=44100,acrusher=bits=9:mix=0.3,aecho=0.8:0.75:70|130:0.45|0.25",
+      "s_laalaa":  "asetrate=44100*0.94,aresample=44100,tremolo=f=6:d=0.3,aecho=0.8:0.75:80|150:0.45|0.3",
+      "s_po":      "asetrate=44100*0.86,aresample=44100,acrusher=bits=8:mix=0.4,aecho=0.85:0.8:40|90|160:0.55|0.35|0.25"
+    }
+  }
+}

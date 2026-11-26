@@ -1,0 +1,53 @@
+name: Generar voces con IA y compilar
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: "Motor de voz (piper = gratis | elevenlabs = mejor calidad, necesita el secreto ELEVENLABS_API_KEY)"
+        type: choice
+        options: [piper, elevenlabs]
+        default: piper
+      force:
+        description: "Regenerar aunque ya existan los audios"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install numpy scipy
+          if [ "${{ inputs.engine }}" = "piper" ]; then pip install piper-tts==1.2.0; fi
+      - name: Generar voces
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 tools/make_voices.py --engine ${{ inputs.engine }} ${{ inputs.force && '--force' || '' }}
+      - name: Generar sounds.json
+        run: python3 tools/gen_sounds.py
+      - name: Guardar las voces en el repositorio
+        run: |
+          git config user.name "voice-bot"
+          git config user.email "voice-bot@users.noreply.github.com"
+          git add src/main/resources/assets/slendytubbies/sounds src/main/resources/assets/slendytubbies/sounds.json
+          git commit -m "Voces generadas con IA" || echo "sin cambios"
+          git push
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - run: gradle build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SlendyTubbies-MoonWatch-jar-con-voces
+          path: build/libs/*.jar

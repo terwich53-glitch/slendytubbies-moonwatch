@@ -1,0 +1,6 @@
+#OFF = sin screamers | REDUCED = flash suave y sonido bajo | FULL = completo
+#Allowed Values: OFF, REDUCED, FULL
+screamerMode = "FULL"
+showSanityHud = true
+#Vineta oscura segun el nivel de insomnio
+sanityVignette = true

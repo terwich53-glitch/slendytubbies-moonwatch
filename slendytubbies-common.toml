@@ -1,0 +1,19 @@
+# Default: 120
+# Range: 10 ~ 3600
+screamerCooldownSeconds = 120
+#Cordura perdida por segundo en la oscuridad
+# Default: 1.0
+# Range: 0.0 ~ 20.0
+darknessDrain = 1.0
+#Cordura perdida por segundo al mirar un Slendytubby
+# Default: 3.0
+# Range: 0.0 ~ 20.0
+lookDrain = 3.0
+#Cordura perdida por golpe de un Slendytubby
+# Default: 8.0
+# Range: 0.0 ~ 100.0
+hitDrain = 8.0
+#Cordura recuperada por segundo con luz y sin Slendytubbies a la vista
+# Default: 0.25
+# Range: 0.0 ~ 5.0
+safeRegen = 0.25
